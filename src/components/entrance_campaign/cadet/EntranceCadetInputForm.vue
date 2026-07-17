@@ -802,83 +802,46 @@
                     >
                   </div>
                 </div>
+              </div>
+              <div class="row mt-3">
                 <div class="col-xl-3">
                   <div class="form-floating mb-3">
                     <select
-                      id="id_document_type"
+                      id="id_foreign_language_was"
                       class="form-select"
-                      v-model="currentCadetData.document_type"
+                      v-model="currentCadetData.foreign_language_was"
                     >
                       <option :value="null">---------</option>
                       <option
-                        :value="document_type.id"
-                        v-for="document_type in orderedDocumentTypes"
+                        :value="foreign_language.id"
+                        v-for="foreign_language in orderedForeignLanguages"
                       >
-                        {{ document_type.document_type }}
+                        {{ foreign_language.foreign_language }}
                       </option>
                     </select>
-                    <label for="id_document_type">Документ</label>
+                    <label for="id_foreign_language_was"
+                      >Иностранный язык (был)</label
+                    >
                   </div>
                 </div>
                 <div class="col-xl-3">
-                  <!--                  <div class="form-floating mb-3">-->
-                  <!--                    <select-->
-                  <!--                      id="id_privilege"-->
-                  <!--                      class="form-select"-->
-                  <!--                      v-model="currentCadetData.privilege"-->
-                  <!--                    >-->
-                  <!--                      <option :value="null">-&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;</option>-->
-                  <!--                      <option-->
-                  <!--                        :value="privilege.id"-->
-                  <!--                        v-for="privilege in orderedPrivileges"-->
-                  <!--                      >-->
-                  <!--                        {{ privilege.privilege }}-->
-                  <!--                      </option>-->
-                  <!--                    </select>-->
-                  <!--                    <label for="id_privilege">Льгота</label>-->
-                  <!--                  </div>-->
-                </div>
-
-                <div class="row mt-3">
-                  <div class="col-xl-3">
-                    <div class="form-floating mb-3">
-                      <select
-                        id="id_foreign_language_was"
-                        class="form-select"
-                        v-model="currentCadetData.foreign_language_was"
+                  <div class="form-floating mb-3">
+                    <select
+                      id="id_foreign_language_will_be"
+                      class="form-select"
+                      v-model="currentCadetData.foreign_language_will_be"
+                    >
+                      <option :value="null">---------</option>
+                      <option
+                        :value="foreign_language.id"
+                        v-for="foreign_language in orderedForeignLanguages"
                       >
-                        <option :value="null">---------</option>
-                        <option
-                          :value="foreign_language.id"
-                          v-for="foreign_language in orderedForeignLanguages"
-                        >
-                          {{ foreign_language.foreign_language }}
-                        </option>
-                      </select>
-                      <label for="id_foreign_language_was"
-                        >Иностранный язык (был)</label
-                      >
-                    </div>
-                  </div>
-                  <div class="col-xl-3">
-                    <div class="form-floating mb-3">
-                      <select
-                        id="id_foreign_language_will_be"
-                        class="form-select"
-                        v-model="currentCadetData.foreign_language_will_be"
-                      >
-                        <option :value="null">---------</option>
-                        <option
-                          :value="foreign_language.id"
-                          v-for="foreign_language in orderedForeignLanguages"
-                        >
-                          {{ foreign_language.foreign_language }}
-                        </option>
-                      </select>
-                      <label for="id_foreign_language_will_be"
-                        >Иностранный язык (будет)</label
-                      >
-                    </div>
+                        {{ foreign_language.foreign_language }}
+                      </option>
+                    </select>
+                    <label for="id_foreign_language_will_be"
+                      >Иностранный язык (будет)</label
+                    >
                   </div>
                 </div>
               </div>
