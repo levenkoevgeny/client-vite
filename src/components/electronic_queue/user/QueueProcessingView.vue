@@ -71,15 +71,47 @@ export default {
       nextTicketToProcessButtonDisabled: false,
       timeInterval: null,
       queueInterval: null,
+      titleFlashInterval: null,
+      originalTitle: "",
+      audioContext: null,
     }
   },
   async created() {
+    this.originalTitle = document.title
+    window.addEventListener("focus", this.stopTitleFlash)
+    document.addEventListener("visibilitychange", this.onVisibilityChange)
+    this.unlockAudio = () => {
+      try {
+        if (!this.audioContext) {
+          this.audioContext = new (window.AudioContext ||
+            window.webkitAudioContext)()
+        }
+        if (this.audioContext.state === "suspended") {
+          this.audioContext.resume()
+        }
+      } catch (e) {}
+    }
+    window.addEventListener("click", this.unlockAudio, { once: true })
+    window.addEventListener("keydown", this.unlockAudio, { once: true })
+    window.addEventListener("touchstart", this.unlockAudio, { once: true })
+
     this.timeInterval = setInterval(() => {
       this.currentTime = new Date()
     }, 1000)
 
     this.queueInterval = setInterval(async () => {
+      let currentTicketCountBefore = undefined
+      if (this.currentQueueData.get_ticket_pending) {
+        currentTicketCountBefore = this.currentQueueData.get_ticket_pending
+      }
       await this.loadData(this.$route.params.id)
+      const currentTicketCountAfter = this.currentQueueData.get_ticket_pending
+      if (
+        currentTicketCountBefore &&
+        currentTicketCountBefore < currentTicketCountAfter
+      ) {
+        this.flashTitle("🔔 Новый талон!")
+      }
     }, 3000)
 
     this.$watch(
@@ -93,6 +125,17 @@ export default {
   unmounted() {
     clearInterval(this.timeInterval)
     clearInterval(this.queueInterval)
+    this.stopTitleFlash()
+    window.removeEventListener("focus", this.stopTitleFlash)
+    document.removeEventListener("visibilitychange", this.onVisibilityChange)
+    window.removeEventListener("click", this.unlockAudio)
+    window.removeEventListener("keydown", this.unlockAudio)
+    window.removeEventListener("touchstart", this.unlockAudio)
+    document.title = this.originalTitle
+    if (this.audioContext) {
+      this.audioContext.close()
+      this.audioContext = null
+    }
   },
   methods: {
     async loadData(queueId) {
@@ -131,6 +174,57 @@ export default {
         await this.loadData(this.$route.params.id)
       } catch (error) {
       } finally {
+      }
+    },
+    flashTitle(flashText) {
+      this.stopTitleFlash()
+      this.playNotificationSound()
+      let toggle = false
+      this.titleFlashInterval = setInterval(() => {
+        document.title = toggle ? flashText : this.originalTitle
+        toggle = !toggle
+      }, 1000)
+    },
+    playNotificationSound() {
+      try {
+        if (!this.audioContext) {
+          this.audioContext = new (window.AudioContext ||
+            window.webkitAudioContext)()
+        }
+        const ctx = this.audioContext
+        if (ctx.state === "suspended") {
+          ctx.resume()
+        }
+        const startAt = ctx.currentTime + 0.02
+        const playBeep = (freq, start, duration) => {
+          const osc = ctx.createOscillator()
+          const gain = ctx.createGain()
+          osc.type = "sine"
+          osc.frequency.value = freq
+          gain.gain.setValueAtTime(0, startAt + start)
+          gain.gain.linearRampToValueAtTime(0.3, startAt + start + 0.02)
+          gain.gain.linearRampToValueAtTime(0, startAt + start + duration)
+          osc.connect(gain)
+          gain.connect(ctx.destination)
+          osc.start(startAt + start)
+          osc.stop(startAt + start + duration)
+        }
+        playBeep(880, 0, 0.15)
+        playBeep(1175, 0.18, 0.25)
+      } catch (error) {
+        console.warn("Не удалось воспроизвести звук уведомления:", error)
+      }
+    },
+    stopTitleFlash() {
+      if (this.titleFlashInterval) {
+        clearInterval(this.titleFlashInterval)
+        this.titleFlashInterval = null
+      }
+      document.title = this.originalTitle
+    },
+    onVisibilityChange() {
+      if (!document.hidden) {
+        this.stopTitleFlash()
       }
     },
   },

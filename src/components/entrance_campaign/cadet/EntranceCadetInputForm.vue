@@ -558,18 +558,18 @@
             />
           </button>
 
-          <button
-            class="my-3 btn btn-secondary"
-            @click="makeCadetCopy"
-            :disabled="isCopyMaking"
-          >
-            <template v-if="isCopyMaking"> Создание копии ... </template>
-            <template v-else>
-              Сделать копию записи&nbsp;&nbsp;<font-awesome-icon
-                :icon="['fas', 'copy']"
-              />
-            </template>
-          </button>
+          <!--          <button-->
+          <!--            class="my-3 btn btn-secondary"-->
+          <!--            @click="makeCadetCopy"-->
+          <!--            :disabled="isCopyMaking"-->
+          <!--          >-->
+          <!--            <template v-if="isCopyMaking"> Создание копии ... </template>-->
+          <!--            <template v-else>-->
+          <!--              Сделать копию записи&nbsp;&nbsp;<font-awesome-icon-->
+          <!--                :icon="['fas', 'copy']"-->
+          <!--              />-->
+          <!--            </template>-->
+          <!--          </button>-->
 
           <h3 v-if="currentCadetData.journal_number">
             Номер в журнале регистрации - {{ currentCadetData.journal_number }}
