@@ -1,5 +1,4 @@
 <template>
-  <!-- export modal-->
   <div
     class="modal fade"
     id="exportDataModal"
@@ -2233,7 +2232,9 @@
                         <button
                           class="dropdown-item"
                           @click="
-                            setOrdering('passed_medical_examination_date')
+                            setOrdering(
+                              'passed_medical_examination_date_finally',
+                            )
                           "
                         >
                           А -> Я
@@ -2243,7 +2244,9 @@
                         <button
                           class="dropdown-item"
                           @click="
-                            setOrdering('-passed_medical_examination_date')
+                            setOrdering(
+                              '-passed_medical_examination_date_finally',
+                            )
                           "
                         >
                           Я -> А
@@ -3619,12 +3622,16 @@
                   <input
                     type="date"
                     class="form-control me-2"
-                    v-model="searchForm.passed_medical_examination_date__gte"
+                    v-model="
+                      searchForm.passed_medical_examination_date_finally__gte
+                    "
                   />
                   <input
                     type="date"
                     class="form-control"
-                    v-model="searchForm.passed_medical_examination_date__lte"
+                    v-model="
+                      searchForm.passed_medical_examination_date_finally__lte
+                    "
                   />
                 </div>
               </th>
@@ -4158,12 +4165,12 @@
               </td>
               <td v-else class="text-center"></td>
               <td
-                v-if="cadet.passed_medical_examination_date"
+                v-if="cadet.passed_medical_examination_date_finally"
                 class="text-center"
               >
                 {{
                   new Date(
-                    cadet.passed_medical_examination_date,
+                    cadet.passed_medical_examination_date_finally,
                   ).toLocaleString("ru-RU", {
                     day: "numeric",
                     month: "long",
