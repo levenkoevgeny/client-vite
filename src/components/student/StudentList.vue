@@ -69,6 +69,25 @@
             <form @submit.prevent="addNewStudent">
               <div class="modal-body">
                 <div class="mb-3">
+                  <label for="subdivision" class="form-label"
+                    >Форма обучения</label
+                  >
+                  <select
+                    class="form-select"
+                    v-model="studentNewForm.education_form"
+                    required
+                  >
+                    <option selected value="">-------</option>
+                    <option
+                      :value="form.id"
+                      :key="form.id"
+                      v-for="form in orderedEducationForms"
+                    >
+                      {{ form.education_form }}
+                    </option>
+                  </select>
+                </div>
+                <div class="mb-3">
                   <label for="date_of_birth" class="form-label"
                     >Год набора</label
                   >
@@ -633,6 +652,7 @@ export default {
       studentNewForm: {
         category: 4,
         subdivision: 8,
+        education_form: "",
         last_name_rus: "",
         first_name_rus: "",
         date_of_birth: null,
@@ -725,6 +745,8 @@ export default {
         this.$refs.cadetAddModalCloseButton.click()
         this.studentNewForm = {
           category: 4,
+          subdivision: 8,
+          education_form: "",
           last_name_rus: "",
           first_name_rus: "",
           patronymic_rus: "",

@@ -450,6 +450,19 @@
                 >Зачислен</label
               >
             </div>
+            <div class="form-check form-switch my-3">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                role="switch"
+                id="switchCheckDefault_"
+                v-model="currentStudentData.is_active"
+              />
+              <label class="form-check-label" for="switchCheckDefault"
+                >Запись активна</label
+              >
+            </div>
+
             <div>
               <button class="mx-2 btn btn-warning" @click="showHistory">
                 История изменений&nbsp;&nbsp;<font-awesome-icon
@@ -628,6 +641,7 @@
                       <option :value="null">---------</option>
                       <option :value="1" :key="1">Дневная</option>
                       <option :value="2" :key="2">Заочная</option>
+                      <option :value="7" :key="7">Магистратура</option>
                     </select>
                     <label for="id_education_form">Форма обучения</label>
                   </div>

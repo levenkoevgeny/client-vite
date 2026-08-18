@@ -135,11 +135,52 @@
           <div class="d-flex flex-row align-items-end justify-content-between">
             <div style=""></div>
             <div class="d-flex flex-column align-items-end" style="width: 100%">
+              <!--              <button-->
+              <!--                type="button"-->
+              <!--                class="btn btn-primary mb-3"-->
+              <!--                @click="makeEnrollment"-->
+              <!--                :disabled="isEnrolling"-->
+              <!--                style="width: 30%"-->
+              <!--              >-->
+              <!--                <span v-if="isEnrolling"> Loading ... </span>-->
+              <!--                <span v-else> Произвести зачисление</span>-->
+              <!--              </button>-->
+              <!--              <button-->
+              <!--                type="button"-->
+              <!--                class="btn btn-primary mb-3"-->
+              <!--                @click="makeEnrollmentABC"-->
+              <!--                :disabled="isEnrolling"-->
+              <!--                style="width: 30%"-->
+              <!--              >-->
+              <!--                <span v-if="isEnrolling"> Loading ... </span>-->
+              <!--                <span v-else> Зачисление по алфавиту</span>-->
+              <!--              </button>-->
+              <!--              <button-->
+              <!--                type="button"-->
+              <!--                class="btn btn-primary mb-3"-->
+              <!--                @click="makeEnrollmentScore"-->
+              <!--                :disabled="isEnrolling"-->
+              <!--                style="width: 30%"-->
+              <!--              >-->
+              <!--                <span v-if="isEnrolling"> Loading ... </span>-->
+              <!--                <span v-else> Зачисление по сумме баллов</span>-->
+              <!--              </button>-->
+              <!--              <button-->
+              <!--                type="button"-->
+              <!--                class="btn btn-primary mb-3"-->
+              <!--                @click="makeEnrollmentReserve"-->
+              <!--                :disabled="isEnrolling"-->
+              <!--                style="width: 30%"-->
+              <!--              >-->
+              <!--                <span v-if="isEnrolling"> Loading ... </span>-->
+              <!--                <span v-else> Сделать резерв</span>-->
+              <!--              </button>-->
+
               <button
                 type="button"
                 class="btn btn-primary mb-3"
                 @click="makeEnrollment"
-                :disabled="isEnrolling"
+                disabled
                 style="width: 30%"
               >
                 <span v-if="isEnrolling"> Loading ... </span>
@@ -149,7 +190,7 @@
                 type="button"
                 class="btn btn-primary mb-3"
                 @click="makeEnrollmentABC"
-                :disabled="isEnrolling"
+                disabled
                 style="width: 30%"
               >
                 <span v-if="isEnrolling"> Loading ... </span>
@@ -159,7 +200,7 @@
                 type="button"
                 class="btn btn-primary mb-3"
                 @click="makeEnrollmentScore"
-                :disabled="isEnrolling"
+                disabled
                 style="width: 30%"
               >
                 <span v-if="isEnrolling"> Loading ... </span>
@@ -169,7 +210,7 @@
                 type="button"
                 class="btn btn-primary mb-3"
                 @click="makeEnrollmentReserve"
-                :disabled="isEnrolling"
+                disabled
                 style="width: 30%"
               >
                 <span v-if="isEnrolling"> Loading ... </span>

@@ -47,6 +47,25 @@
             <form @submit.prevent="addNewStudentForEntrance">
               <div class="modal-body">
                 <div class="mb-3">
+                  <label for="subdivision" class="form-label"
+                    >Форма обучения</label
+                  >
+                  <select
+                    class="form-select"
+                    v-model="studentNewForm.education_form"
+                    required
+                  >
+                    <option selected value="">-------</option>
+                    <option
+                      :value="form.id"
+                      :key="form.id"
+                      v-for="form in orderedEducationForms"
+                    >
+                      {{ form.education_form }}
+                    </option>
+                  </select>
+                </div>
+                <div class="mb-3">
                   <label for="id_last_name_rus" class="form-label"
                     >Фамилия</label
                   >
@@ -248,6 +267,7 @@ export default {
       ),
       studentNewForm: {
         category: 3,
+        education_form: "",
         subdivision: 8,
         last_name_rus: "",
         first_name_rus: "",
@@ -312,6 +332,8 @@ export default {
       this.$refs.studentAddModalCloseButton.click()
       this.studentNewForm = {
         category: 3,
+        subdivision: 8,
+        education_form: "",
         last_name_rus: "",
         first_name_rus: "",
         patronymic_rus: "",
@@ -343,8 +365,12 @@ export default {
         (subdivision) => subdivision.subdivision_category == "1",
       )
     },
+    orderedEducationForms() {
+      return this.educationForms.results
+    },
     ...mapGetters({
       subdivisions: "subdivisions/getList",
+      educationForms: "educationForms/getList",
     }),
   },
   watch: {

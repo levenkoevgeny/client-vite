@@ -4449,6 +4449,10 @@ export default {
           fieldValue: "military_office_extra_data",
         },
         {
+          fieldName: "Результаты специальной проверки",
+          fieldValue: "results_of_special_audit",
+        },
+        {
           fieldName: "Примечание для отдела кадров",
           fieldValue: "extra_data",
         },
@@ -4616,6 +4620,10 @@ export default {
         {
           fieldName: "Дата прохождения медицинской комиссии",
           fieldValue: "get_passed_medical_examination_date",
+        },
+        {
+          fieldName: "Дата окончательного медицинского освидетельствования",
+          fieldValue: "get_passed_medical_examination_date_finally",
         },
         {
           fieldName: "Медицинская комиссия (доп. данные)",

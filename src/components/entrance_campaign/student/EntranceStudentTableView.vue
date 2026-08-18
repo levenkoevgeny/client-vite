@@ -144,6 +144,7 @@
             <thead ref="thead">
               <tr>
                 <th scope="col" class="text-center">№п.п.</th>
+                <th scope="col">Активный</th>
                 <th scope="col" class="text-center">Форма обучения</th>
                 <th scope="col">
                   <div class="d-flex flex-row align-items-center">
@@ -1328,6 +1329,14 @@
               <tr>
                 <th></th>
                 <th>
+                  <select class="form-select" v-model="searchForm.is_active">
+                    <option selected value="">-------</option>
+                    <option value="true" key="1">Да</option>
+                    <option value="false" key="0">Нет</option>
+                  </select>
+                </th>
+
+                <th>
                   <select
                     class="form-select"
                     v-model="searchForm.education_form"
@@ -2008,6 +2017,10 @@
                 "
               >
                 <td class="text-center">{{ student.serial_number }}</td>
+                <td v-if="student.is_active"></td>
+                <td v-else class="text-center">
+                  <font-awesome-icon :icon="['fas', 'lock']" />
+                </td>
                 <td class="text-center">{{ student.get_education_form }}</td>
                 <td class="text-center">{{ student.score_sum }}</td>
                 <td>{{ student.last_name_rus }}</td>
@@ -2233,6 +2246,10 @@ export default {
         {
           fieldName: "Место жительства (проживания)",
           fieldValue: "address_residence",
+        },
+        {
+          fieldName: "Место работы и должность",
+          fieldValue: "place_of_work",
         },
         { fieldName: "Номер телефона", fieldValue: "phone_number" },
         { fieldName: "Тип паспорта", fieldValue: "get_passport_document_type" },
@@ -2468,6 +2485,14 @@ export default {
         {
           fieldName: "Дата и время отпечатки заявления",
           fieldValue: "get_application_has_been_printed_date",
+        },
+        {
+          fieldName: "Имеет инвалидность",
+          fieldValue: "get_is_disabled",
+        },
+        {
+          fieldName: "Имеет инвалидность (доп.)",
+          fieldValue: "is_disabled_extra_data",
         },
       ],
       selectedFieldsForDataExport: ["last_name_rus", "first_name_rus"],
