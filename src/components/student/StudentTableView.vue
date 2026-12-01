@@ -2625,10 +2625,6 @@ export default {
           fieldValue: "place_of_work",
         },
         {
-          fieldName: "Место работы",
-          fieldValue: "place_of_work",
-        },
-        {
           fieldName: "Наименование ведомства",
           fieldValue: "department",
         },

@@ -284,7 +284,7 @@ export default function getStudentAPIInstance() {
   return new StudentAPI("student", {
     ...searchObj,
     is_active: "",
-    category__in: [4, 5],
+    category__in: [4],
   })
 }
 export const globalStudentAPIInstance = getStudentAPIInstance()
